@@ -1,0 +1,17 @@
+# Secrets and local environment
+.env
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Test data and results that stay on your machine
+phase0/recordings/
+phase0/results/
+
+# Build output and logs
+dist/
+pip-*.log
+.DS_Store

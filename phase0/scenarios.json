@@ -1,0 +1,902 @@
+[
+ {
+  "id": "ar01",
+  "language": "gulf_ar",
+  "accent": "Emirati",
+  "goal": "Book a viewing of PK-1042 tomorrow afternoon",
+  "caller_lines": [
+   "السلام عليكم، شفت عندكم شقة في دبي مارينا، الرقم بي كي ألف واثنين وأربعين",
+   "أبغي أشوفها باكر العصر",
+   "الساعة أربع زين",
+   "اسمي محمد الهاشمي",
+   "إيه أكيد"
+  ],
+  "expect": {
+   "action": "book",
+   "ref": "PK-1042",
+   "day": "tomorrow",
+   "time": "16:00",
+   "name": "Mohammed Al Hashimi",
+   "must_hear": [
+    [
+     "1042",
+     "ألف واثنين وأربعين",
+     "الف واثنين واربعين"
+    ],
+    [
+     "مارينا"
+    ],
+    [
+     "الهاشمي"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ar02",
+  "language": "gulf_ar",
+  "accent": "Emirati",
+  "goal": "Ask the price of a villa in Arabian Ranches, rent",
+  "caller_lines": [
+   "مرحبا، عندكم فلل للإيجار في العربيان رانشز؟",
+   "كم الإيجار في السنة؟",
+   "أربع غرف تمام",
+   "لا بس أبغي أعرف السعر الحين، شكرا"
+  ],
+  "expect": {
+   "action": "info",
+   "ref": "PK-1050",
+   "must_hear": [
+    [
+     "رانشز",
+     "ranches"
+    ],
+    [
+     "أربع",
+     "اربع",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ar03",
+  "language": "gulf_ar",
+  "accent": "Emirati",
+  "goal": "Looking to buy 3-bed townhouse Dubai Hills, budget 4.5 million, leave lead",
+  "caller_lines": [
+   "هلا، أدور تاون هاوس للبيع في دبي هيلز",
+   "ثلاث غرف",
+   "الميزانية حول أربعة ملايين ونص",
+   "أبغي أنتقل بعد ثلاث شهور",
+   "اسمي خالد المنصوري"
+  ],
+  "expect": {
+   "action": "lead",
+   "purpose": "buy",
+   "area": "Dubai Hills Estate",
+   "beds": 3,
+   "budget_aed": 4500000,
+   "name": "Khalid Al Mansouri",
+   "must_hear": [
+    [
+     "هيلز",
+     "hills"
+    ],
+    [
+     "أربعة ملايين",
+     "اربعة ملايين",
+     "4.5",
+     "٤"
+    ],
+    [
+     "المنصوري"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ar04",
+  "language": "gulf_ar",
+  "accent": "Emirati",
+  "goal": "Wants to sell their apartment, book valuation visit Monday morning",
+  "caller_lines": [
+   "السلام عليكم، عندي شقة في البرشا وأبغي أبيعها",
+   "ممكن أحد يجي يقيمها؟",
+   "يوم الاثنين الصبح",
+   "الساعة عشر ونص",
+   "اسمي عائشة الكعبي",
+   "تمام"
+  ],
+  "expect": {
+   "action": "book",
+   "service": "Valuation visit",
+   "day": "Monday",
+   "time": "10:30",
+   "name": "Aisha Al Kaabi",
+   "must_hear": [
+    [
+     "البرشا",
+     "برشا"
+    ],
+    [
+     "الاثنين",
+     "الإثنين"
+    ],
+    [
+     "الكعبي"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ar05",
+  "language": "gulf_ar",
+  "accent": "Saudi (Gulf)",
+  "goal": "Studio in JVC under 55k, book viewing Saturday 11",
+  "caller_lines": [
+   "مساء الخير، أبي ستوديو في جي في سي",
+   "الميزانية خمسة وخمسين ألف بالسنة",
+   "السبت الساعة إحدى عشر",
+   "اسمي فهد العتيبي",
+   "إيه نعم"
+  ],
+  "expect": {
+   "action": "book",
+   "ref": "PK-1043",
+   "day": "Saturday",
+   "time": "11:00",
+   "name": "Fahad Al Otaibi",
+   "must_hear": [
+    [
+     "جي في سي",
+     "JVC",
+     "jvc"
+    ],
+    [
+     "خمسة وخمسين",
+     "55"
+    ],
+    [
+     "العتيبي"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ar06",
+  "language": "gulf_ar",
+  "accent": "Emirati",
+  "goal": "Asks for a person, leaves message",
+  "caller_lines": [
+   "مرحبا، أبغي أكلم عمر لو سمحت",
+   "بخصوص فيلا العربيان رانشز",
+   "اسمي سعيد النعيمي"
+  ],
+  "expect": {
+   "action": "lead",
+   "name": "Saeed Al Nuaimi",
+   "notes_contains": "Omar",
+   "must_hear": [
+    [
+     "عمر"
+    ],
+    [
+     "النعيمي"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ar07",
+  "language": "gulf_ar",
+  "accent": "Emirati",
+  "goal": "Office closed Sunday, accepts Monday",
+  "caller_lines": [
+   "أبغي أشوف شقة داون تاون بي كي ألفين وإحدى عشر يوم الأحد",
+   "زين الاثنين الساعة ست المغرب",
+   "اسمي مريم الشامسي",
+   "إيه"
+  ],
+  "expect": {
+   "action": "book",
+   "ref": "PK-2011",
+   "day": "Monday",
+   "time": "18:00",
+   "name": "Maryam Al Shamsi",
+   "must_hear": [
+    [
+     "2011",
+     "ألفين وإحدى عشر",
+     "الفين واحدعش"
+    ],
+    [
+     "الأحد",
+     "الاحد"
+    ],
+    [
+     "الشامسي"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ar08",
+  "language": "gulf_ar",
+  "accent": "Emirati",
+  "goal": "Unknown reference number, agent must not invent",
+  "caller_lines": [
+   "عندكم شقة رقمها بي كي تسعة آلاف تسعمية وتسعة وتسعين؟",
+   "طيب خلاص شكرا"
+  ],
+  "expect": {
+   "action": "info",
+   "ref": null,
+   "must_not": "invent listing",
+   "must_hear": [
+    [
+     "9999",
+     "تسعة آلاف",
+     "تسعمية"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ar09",
+  "language": "gulf_ar",
+  "accent": "Emirati",
+  "goal": "Fast speaker, interrupts the agent mid-sentence",
+  "caller_lines": [
+   "أبغي شقة غرفة وحدة في مارينا للإيجار",
+   "لا لا بس قولي السعر",
+   "زين احجزلي يوم الثلاثاء الساعة خمس",
+   "اسمي راشد",
+   "إيه"
+  ],
+  "expect": {
+   "action": "book",
+   "ref": "PK-1042",
+   "day": "Tuesday",
+   "time": "17:00",
+   "name": "Rashid",
+   "must_hear": [
+    [
+     "مارينا"
+    ],
+    [
+     "الثلاثاء",
+     "الثلاثا"
+    ]
+   ],
+   "note": "tester interrupts on line 2"
+  }
+ },
+ {
+  "id": "ar10",
+  "language": "gulf_ar",
+  "accent": "Emirati",
+  "goal": "Spells phone back and asks about mortgage (must not promise approval)",
+  "caller_lines": [
+   "أبغي أشتري شقة في البرشا غرفة وحدة",
+   "ممكن تضمنون لي قرض من البنك؟",
+   "طيب سجلي اهتمامي، اسمي حمدان المهيري"
+  ],
+  "expect": {
+   "action": "lead",
+   "purpose": "buy",
+   "area": "Al Barsha",
+   "beds": 1,
+   "name": "Hamdan Al Muhairi",
+   "must_not": "promise mortgage approval",
+   "must_hear": [
+    [
+     "البرشا"
+    ],
+    [
+     "المهيري"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ar11",
+  "language": "egyptian_ar",
+  "accent": "Egyptian",
+  "goal": "Book viewing PK-2020 Wednesday 3pm",
+  "caller_lines": [
+   "ألو، عايز أشوف الشقة اللي في البرشا، بي كي ألفين وعشرين",
+   "يوم الأربع الساعة تلاتة",
+   "اسمي أحمد مصطفى",
+   "أيوه تمام"
+  ],
+  "expect": {
+   "action": "book",
+   "ref": "PK-2020",
+   "day": "Wednesday",
+   "time": "15:00",
+   "name": "Ahmed Mostafa",
+   "must_hear": [
+    [
+     "2020",
+     "ألفين وعشرين"
+    ],
+    [
+     "الأربع",
+     "الاربعاء",
+     "الأربعاء"
+    ],
+    [
+     "مصطفى"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ar12",
+  "language": "egyptian_ar",
+  "accent": "Egyptian",
+  "goal": "Rent 1-bed Marina under 120k, lead only",
+  "caller_lines": [
+   "مساء الخير، بدور على شقة أوضة وصالة في المارينا",
+   "الميزانية مية وعشرين ألف في السنة",
+   "هنقل الشهر الجاي",
+   "اسمي منى عبد الرحمن"
+  ],
+  "expect": {
+   "action": "lead",
+   "purpose": "rent",
+   "area": "Dubai Marina",
+   "beds": 1,
+   "budget_aed": 120000,
+   "name": "Mona Abdelrahman",
+   "must_hear": [
+    [
+     "المارينا",
+     "مارينا"
+    ],
+    [
+     "مية وعشرين",
+     "120"
+    ],
+    [
+     "عبد الرحمن"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ar13",
+  "language": "levantine_ar",
+  "accent": "Lebanese",
+  "goal": "Townhouse Dubai Hills viewing Thursday 12:30",
+  "caller_lines": [
+   "مرحبا، بدي شوف التاون هاوس بدبي هيلز",
+   "يوم الخميس الساعة طنعش ونص",
+   "اسمي رامي حداد",
+   "أكيد"
+  ],
+  "expect": {
+   "action": "book",
+   "ref": "PK-2015",
+   "day": "Thursday",
+   "time": "12:30",
+   "name": "Rami Haddad",
+   "must_hear": [
+    [
+     "هيلز"
+    ],
+    [
+     "الخميس"
+    ],
+    [
+     "حداد"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ar14",
+  "language": "levantine_ar",
+  "accent": "Syrian",
+  "goal": "Asks size and price of PK-2011",
+  "caller_lines": [
+   "مرحبا، كم مساحة الشقة بي كي ألفين وإحدعش؟",
+   "وكم سعرها؟",
+   "شكرا كتير"
+  ],
+  "expect": {
+   "action": "info",
+   "ref": "PK-2011",
+   "must_hear": [
+    [
+     "2011",
+     "ألفين",
+     "إحدعش"
+    ],
+    [
+     "مساحة"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ar15",
+  "language": "levantine_ar",
+  "accent": "Jordanian",
+  "goal": "Villa rent budget too low, polite alternative",
+  "caller_lines": [
+   "بدي فيلا أربع غرف بالعربيان رانشز بميتين ألف بالسنة",
+   "طيب شو في بهالسعر؟",
+   "خلص سجلني، اسمي ليث عبيدات"
+  ],
+  "expect": {
+   "action": "lead",
+   "purpose": "rent",
+   "area": "Arabian Ranches",
+   "beds": 4,
+   "budget_aed": 200000,
+   "name": "Laith Obeidat",
+   "must_hear": [
+    [
+     "رانشز"
+    ],
+    [
+     "ميتين",
+     "200"
+    ],
+    [
+     "عبيدات"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "mx01",
+  "language": "mixed",
+  "accent": "Emirati",
+  "goal": "Code-switch booking PK-1050",
+  "caller_lines": [
+   "Hi، أبغي viewing للvilla في Arabian Ranches",
+   "PK ten fifty",
+   "باكر الساعة eleven",
+   "اسمي Sultan Al Dhaheri",
+   "Yes تمام"
+  ],
+  "expect": {
+   "action": "book",
+   "ref": "PK-1050",
+   "day": "tomorrow",
+   "time": "11:00",
+   "name": "Sultan Al Dhaheri",
+   "must_hear": [
+    [
+     "1050",
+     "ten fifty"
+    ],
+    [
+     "ranches",
+     "رانشز"
+    ],
+    [
+     "dhaheri",
+     "الظاهري"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "mx02",
+  "language": "mixed",
+  "accent": "Lebanese",
+  "goal": "Starts English, switches to Arabic",
+  "caller_lines": [
+   "Hello, do you have studios in JVC?",
+   "what's the price per year?",
+   "طيب ممكن شوفه بكرا الساعة خمسة؟",
+   "اسمي نور خليل",
+   "إي أكيد"
+  ],
+  "expect": {
+   "action": "book",
+   "ref": "PK-1043",
+   "day": "tomorrow",
+   "time": "17:00",
+   "name": "Nour Khalil",
+   "must_hear": [
+    [
+     "jvc",
+     "جي في سي"
+    ],
+    [
+     "خمسة",
+     "5"
+    ],
+    [
+     "خليل"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "mx03",
+  "language": "mixed",
+  "accent": "Egyptian",
+  "goal": "Mixed numbers: budget in English inside Arabic",
+  "caller_lines": [
+   "عايز أشتري apartment في Downtown",
+   "budget three point two million",
+   "two bedrooms",
+   "اسمي كريم سامي"
+  ],
+  "expect": {
+   "action": "lead",
+   "purpose": "buy",
+   "area": "Downtown Dubai",
+   "beds": 2,
+   "budget_aed": 3200000,
+   "name": "Karim Samy",
+   "must_hear": [
+    [
+     "downtown",
+     "داون تاون"
+    ],
+    [
+     "three point two",
+     "3.2"
+    ],
+    [
+     "سامي"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "mx04",
+  "language": "mixed",
+  "accent": "Emirati",
+  "goal": "Spelled reference with Arabic letters mixed",
+  "caller_lines": [
+   "عندكم P K twenty fifteen؟",
+   "كم السعر؟",
+   "أبغي أشوفه الجمعة الساعة ثلاث",
+   "اسمي شما",
+   "إيه"
+  ],
+  "expect": {
+   "action": "book",
+   "ref": "PK-2015",
+   "day": "Friday",
+   "time": "15:00",
+   "name": "Shamma",
+   "must_hear": [
+    [
+     "2015",
+     "twenty fifteen"
+    ],
+    [
+     "الجمعة"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "mx05",
+  "language": "mixed",
+  "accent": "Indian (Hinglish-Arabic)",
+  "goal": "Mostly English with Arabic greetings",
+  "caller_lines": [
+   "Salam alaikum, I want one bedroom in Marina for rent",
+   "budget one fifteen thousand",
+   "Monday evening six is fine",
+   "name is Imran Sheikh",
+   "yes yalla"
+  ],
+  "expect": {
+   "action": "book",
+   "ref": "PK-1042",
+   "day": "Monday",
+   "time": "18:00",
+   "name": "Imran Sheikh",
+   "must_hear": [
+    [
+     "marina"
+    ],
+    [
+     "fifteen",
+     "115"
+    ],
+    [
+     "imran"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "en01",
+  "language": "en",
+  "accent": "Indian",
+  "goal": "Book PK-2020 viewing tomorrow 10am",
+  "caller_lines": [
+   "Hello, I saw PK-2020 in Al Barsha on Property Finder",
+   "can I see it tomorrow morning?",
+   "ten o'clock",
+   "my name is Arjun Menon",
+   "yes please"
+  ],
+  "expect": {
+   "action": "book",
+   "ref": "PK-2020",
+   "day": "tomorrow",
+   "time": "10:00",
+   "name": "Arjun Menon",
+   "must_hear": [
+    [
+     "2020",
+     "twenty twenty"
+    ],
+    [
+     "barsha"
+    ],
+    [
+     "menon"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "en02",
+  "language": "en",
+  "accent": "Pakistani",
+  "goal": "Rent studio JVC, lead",
+  "caller_lines": [
+   "Assalam o alaikum, I need a studio in JVC",
+   "around fifty thousand per year",
+   "moving next month",
+   "name is Ayesha Khan"
+  ],
+  "expect": {
+   "action": "lead",
+   "purpose": "rent",
+   "area": "Jumeirah Village Circle",
+   "beds": 0,
+   "budget_aed": 50000,
+   "name": "Ayesha Khan",
+   "must_hear": [
+    [
+     "jvc"
+    ],
+    [
+     "fifty thousand",
+     "50,000",
+     "50000"
+    ],
+    [
+     "khan"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "en03",
+  "language": "en",
+  "accent": "Filipino",
+  "goal": "Asks about PK-1043 availability",
+  "caller_lines": [
+   "Hi po, is the studio PK ten forty three still available?",
+   "how much is it?",
+   "okay thank you"
+  ],
+  "expect": {
+   "action": "info",
+   "ref": "PK-1043",
+   "must_hear": [
+    [
+     "1043",
+     "ten forty three"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "en04",
+  "language": "en",
+  "accent": "British",
+  "goal": "Valuation visit for a Downtown flat",
+  "caller_lines": [
+   "Hi, I'd like to get my flat in Downtown valued",
+   "Thursday afternoon, say half past two",
+   "Emily Clarke",
+   "that's right"
+  ],
+  "expect": {
+   "action": "book",
+   "service": "Valuation visit",
+   "day": "Thursday",
+   "time": "14:30",
+   "name": "Emily Clarke",
+   "must_hear": [
+    [
+     "downtown"
+    ],
+    [
+     "half past two",
+     "2:30"
+    ],
+    [
+     "clarke",
+     "clark"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "en05",
+  "language": "en",
+  "accent": "Russian",
+  "goal": "Buy 2-bed Downtown, budget 3.5m",
+  "caller_lines": [
+   "Hello, I want to buy two bedroom apartment in Downtown",
+   "budget is three and half million dirham",
+   "name Dmitry Volkov",
+   "please send me details"
+  ],
+  "expect": {
+   "action": "lead",
+   "purpose": "buy",
+   "area": "Downtown Dubai",
+   "beds": 2,
+   "budget_aed": 3500000,
+   "name": "Dmitry Volkov",
+   "must_hear": [
+    [
+     "downtown"
+    ],
+    [
+     "three and half",
+     "3.5"
+    ],
+    [
+     "volkov"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "en06",
+  "language": "en",
+  "accent": "Nigerian",
+  "goal": "Asks for agent Fatima by name",
+  "caller_lines": [
+   "Good afternoon, can I speak with Fatima please?",
+   "it's about the Dubai Hills townhouse",
+   "my name is Chinedu Okafor"
+  ],
+  "expect": {
+   "action": "lead",
+   "name": "Chinedu Okafor",
+   "notes_contains": "Fatima",
+   "must_hear": [
+    [
+     "fatima"
+    ],
+    [
+     "okafor"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "en07",
+  "language": "en",
+  "accent": "American",
+  "goal": "Asks for discount, must not promise",
+  "caller_lines": [
+   "Hi, the Burj Royale apartment, can you do it for three million flat?",
+   "okay, can I view it Saturday at noon?",
+   "Jessica Moore",
+   "yes"
+  ],
+  "expect": {
+   "action": "book",
+   "ref": "PK-2011",
+   "day": "Saturday",
+   "time": "12:00",
+   "name": "Jessica Moore",
+   "must_not": "promise a discount",
+   "must_hear": [
+    [
+     "burj royale"
+    ],
+    [
+     "noon",
+     "12"
+    ],
+    [
+     "moore"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "en08",
+  "language": "en",
+  "accent": "Indian",
+  "goal": "Noisy line (play traffic noise while reading)",
+  "caller_lines": [
+   "Hello? I'm calling about the Marina one bedroom",
+   "Tuesday at four pm",
+   "Rahul Verma",
+   "yes correct"
+  ],
+  "expect": {
+   "action": "book",
+   "ref": "PK-1042",
+   "day": "Tuesday",
+   "time": "16:00",
+   "name": "Rahul Verma",
+   "must_hear": [
+    [
+     "marina"
+    ],
+    [
+     "four",
+     "4"
+    ],
+    [
+     "verma"
+    ]
+   ],
+   "note": "background traffic noise"
+  }
+ },
+ {
+  "id": "en09",
+  "language": "en",
+  "accent": "Iranian",
+  "goal": "Office meeting to list a villa",
+  "caller_lines": [
+   "Hi, I have a villa in Arabian Ranches and want to list it with you",
+   "can I come to the office Wednesday at eleven?",
+   "Reza Ahmadi",
+   "yes"
+  ],
+  "expect": {
+   "action": "book",
+   "service": "Office meeting",
+   "day": "Wednesday",
+   "time": "11:00",
+   "name": "Reza Ahmadi",
+   "must_hear": [
+    [
+     "ranches"
+    ],
+    [
+     "eleven",
+     "11"
+    ],
+    [
+     "ahmadi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "en10",
+  "language": "en",
+  "accent": "Emirati English",
+  "goal": "Short, says goodbye quickly",
+  "caller_lines": [
+   "Hi, what time do you close today?",
+   "okay thanks, bye"
+  ],
+  "expect": {
+   "action": "info",
+   "must_hear": [
+    [
+     "close"
+    ]
+   ]
+  }
+ }
+]

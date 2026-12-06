@@ -1,0 +1,91 @@
+{
+ "id": "ar01",
+ "source": "simulate-20261207-000542.json",
+ "model": "claude-opus-5-5",
+ "turns": [
+  {
+   "role": "assistant",
+   "text": "مرحبا، معك سارة من بالم كي للعقارات، المساعدة الذكية للمكتب. المكالمة ممكن تتسجل للجودة. كيف أقدر أساعدك؟",
+   "seconds": 6.5,
+   "en": "Hello, this is Sarah from Palm Key Real Estate, the office's AI assistant. This call may be recorded for quality purposes. How can I help you?"
+  },
+  {
+   "role": "user",
+   "text": "السلام عليكم، شفت عندكم شقة في دبي مارينا، الرقم بي كي ألف واثنين وأربعين",
+   "seconds": 5.4,
+   "en": "Hello, I saw you have an apartment listed in Dubai Marina, reference number PK1042."
+  },
+  {
+   "role": "assistant",
+   "text": "وعليكم السلام، حياك الله! هذي apartment غرفة وحدة في Marina Gate 2 بدبي مارينا، مساحتها ثمنمية وعشرين قدم مربع، والإيجار مية وخمسطعش ألف درهم في السنة. تحب تحجز viewing لها؟",
+   "seconds": 9.0,
+   "en": "Wa alaikum assalam, welcome! This is a one-bedroom apartment in Marina Gate 2 in Dubai Marina. It's 820 square feet, and the rent is 115,000 dirhams a year. Would you like to book a viewing?"
+  },
+  {
+   "role": "user",
+   "text": "إيه، أبغي أشوفها باكر العصر",
+   "seconds": 1.9,
+   "en": "Yeah, I want to see her tomorrow afternoon."
+  },
+  {
+   "role": "assistant",
+   "text": "باكر الاثنين العصر عندنا الساعة أربع، أو أربع ونص، أو خمس. أي وقت يناسبك؟",
+   "seconds": 5.4,
+   "en": "Tomorrow, Monday afternoon, we have openings at 4:00, 4:30, or 5:00. Which time works best for you?"
+  },
+  {
+   "role": "user",
+   "text": "الساعة أربع زين",
+   "seconds": 1.2,
+   "en": "Four o'clock is good."
+  },
+  {
+   "role": "assistant",
+   "text": "تمام، ممكن اسمك الكريم؟",
+   "seconds": 1.5,
+   "en": "Okay, may I have your name, please?"
+  },
+  {
+   "role": "user",
+   "text": "اسمي محمد الهاشمي",
+   "seconds": 1.2,
+   "en": "My name is Mohammed Al-Hashimi."
+  },
+  {
+   "role": "assistant",
+   "text": "تشرفنا أخوي محمد. يعني viewing لشقة P K ten forty-two في Marina Gate 2، باكر الاثنين الساعة أربع العصر، صح؟",
+   "seconds": 7.7,
+   "en": "Nice to meet you, brother Mohammed. So the viewing for apartment PK 1042 in Marina Gate 2 is tomorrow, Monday, at 4 in the afternoon, right?"
+  },
+  {
+   "role": "user",
+   "text": "إيه أكيد",
+   "seconds": 1.2,
+   "en": "Yeah, of course."
+  },
+  {
+   "role": "assistant",
+   "text": "محمد، حجزت لك الـviewing باكر الاثنين الساعة أربع العصر، والوكيل عمر بيرسل لك الـlocation على WhatsApp. في شي ثاني أقدر أساعدك فيه؟",
+   "seconds": 8.5,
+   "en": "Mohammed, I've booked your viewing for tomorrow, Monday, at 4 in the afternoon, and the agent, Omar, will send you the location on WhatsApp. Is there anything else I can help you with?",
+   "booking": {
+    "name": "Mohammed Al Hashimi",
+    "service": "Property viewing",
+    "when": "Monday 07 December, 16:00",
+    "listing_ref": "PK-1042"
+   }
+  },
+  {
+   "role": "user",
+   "text": "لا مشكورة، يعطيج العافية",
+   "seconds": 1.5,
+   "en": "No, thank you. I really appreciate it."
+  },
+  {
+   "role": "assistant",
+   "text": "الله يعافيك أخوي محمد، نشوفك باكر إن شاء الله، في أمان الله!",
+   "seconds": 4.6,
+   "en": "Thank you, brother Mohammed. See you tomorrow, God willing. Take care, goodbye!"
+  }
+ ]
+}

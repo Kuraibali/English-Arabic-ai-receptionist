@@ -1,0 +1,7 @@
+pipecat-ai[anthropic,openai,soniox,silero,websocket,webrtc,azure,elevenlabs]==1.17.0
+anthropic>=1.17
+fastapi
+uvicorn
+python-dotenv
+tzdata  # time zones on Windows, where the OS has no tz database
+pytest

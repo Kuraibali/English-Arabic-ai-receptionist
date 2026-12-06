@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Sara's calls work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm technical explainer, the mechanism first, honest about what is measured.
+   IDEA: a call-routing sheet, the loop a phone call travels, lit up turn by turn.
+   PICTURE: inbound and outbound rows around Claude, tools beside it; a real rehearsal call plays through it.
+   COLOUR and TYPE: deep Gulf teal ground, sand-gold accent for the live path, white panels; Instrument Sans + Noto Naskh Arabic.
+   LAYOUT: title, the diagram full width with controls, then the live turn and the stage notes side by side; stacks under 760px. */
+:root{color-scheme:light dark;--bg:light-dark(#eef3f2,#0a2a2f);--panel:light-dark(#ffffff,#103a41);--ink:light-dark(#0d2a2e,#eef4f2);
+--muted:light-dark(#4d6a6c,#a9c2c0);--line:light-dark(#b9cccb,#2c5a60);--box:light-dark(#f7faf9,#0f343a);--acc:light-dark(#b07a26,#e2b467);--accbg:light-dark(#f6e7cc,#3d3a24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--muted);max-width:68ch;margin:0 0 22px}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+svg{display:block;width:100%;height:auto;color:var(--ink)}
+.node rect.b{fill:var(--box);stroke:var(--line);stroke-width:1.5;transition:fill .25s,stroke .25s}
+.node{cursor:pointer}.node:focus{outline:none}.node:focus-visible rect.b{stroke:var(--acc);stroke-width:3}
+.node.on rect.b{fill:var(--accbg);stroke:var(--acc);stroke-width:2.5}
+.node.sel rect.b{stroke:var(--ink);stroke-width:2.5}
+.t1{font:700 15px "Instrument Sans",sans-serif;fill:currentColor}.t2{font:12px "Instrument Sans",sans-serif;fill:var(--muted)}
+.tool rect{fill:var(--panel);stroke:var(--line)}.tool.on rect{fill:var(--acc);stroke:var(--acc)}.tool.on text{fill:#1d1606}
+.arr path{fill:none;stroke:var(--line);stroke-width:2}.arr text{font:12px "Instrument Sans",sans-serif;fill:var(--muted)}
+.arr.on path{stroke:var(--acc);stroke-width:3;stroke-dasharray:8 6;animation:flow .6s linear infinite}.arr.on text{fill:var(--acc);font-weight:700}
+@keyframes flow{to{stroke-dashoffset:-14}}
+figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 0}
+button{font:600 16px "Instrument Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.primary{background:var(--acc);border-color:var(--acc);color:#1d1606}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.prog{color:var(--muted);font-size:14px;margin-left:auto;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.card h2{font-size:13px;margin:0 0 10px;color:var(--muted);font-weight:600}
+.who{font-weight:700;font-size:14px;color:var(--acc);margin-bottom:4px}
+.ar{font:19px/1.6 "Noto Naskh Arabic",serif;direction:rtl;text-align:right;margin:0 0 6px}
+.en{color:var(--muted);margin:0}
+.calls{margin:14px 0 0;padding:0;list-style:none}.calls li{margin:6px 0}
+code{font:13.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:var(--box);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.say{margin:10px 0 0;font-size:15px}
+.stage h3{margin:0 0 6px;font-size:22px}.stage p{margin:0 0 10px}.stage .files{font-size:14px;color:var(--muted)}
+.facts{margin:10px 0 0;padding-left:18px}.facts li{margin:3px 0}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+a{color:var(--acc)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.prog{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.arr.on path{animation:none}}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>How a call to Sara works</h1>
+  <p class="lede">Every turn of a phone call travels the same loop: the caller's voice becomes text, Claude decides what to say and which tools to call, and a voice speaks the reply. Press play to watch a real rehearsal call travel it, or click any box.</p>
+
+  <figure>
+    <svg viewBox="0 0 1000 300" role="img" aria-label="Call loop: caller to phone line to speech-to-text to Claude, Claude calls the tools, then Claude to voice to phone line back to the caller">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".55"/></marker></defs>
+      <g class="arr" id="a-in1"><path d="M160 92H218" marker-end="url(#ah)"/><text x="189" y="82" text-anchor="middle">speaks</text></g>
+      <g class="arr" id="a-in2"><path d="M360 92H418" marker-end="url(#ah)"/><text x="389" y="82" text-anchor="middle">audio</text></g>
+      <g class="arr" id="a-in3"><path d="M560 92H618" marker-end="url(#ah)"/><text x="589" y="82" text-anchor="middle">text</text></g>
+      <g class="arr" id="a-out1"><path d="M618 220H562" marker-end="url(#ah)"/><text x="590" y="246" text-anchor="middle">reply</text></g>
+      <g class="arr" id="a-out2"><path d="M418 220H362" marker-end="url(#ah)"/><text x="390" y="246" text-anchor="middle">audio</text></g>
+      <g class="arr" id="a-out3"><path d="M218 220H162" marker-end="url(#ah)"/><text x="190" y="246" text-anchor="middle">hears</text></g>
+      <g class="arr" id="a-call"><path d="M760 120H818" marker-end="url(#ah)"/><text x="789" y="110" text-anchor="middle">calls</text></g>
+      <g class="arr" id="a-res"><path d="M818 190H762" marker-end="url(#ah)"/><text x="790" y="212" text-anchor="middle">results</text></g>
+
+      <g class="node" id="n-caller" data-stage="caller" tabindex="0" role="button" aria-label="Caller"><rect class="b" x="20" y="40" width="140" height="220" rx="16"/><text class="t1" x="90" y="146" text-anchor="middle">Caller</text><text class="t2" x="90" y="166" text-anchor="middle">phone or browser</text></g>
+      <g class="node" id="n-line" data-stage="line" tabindex="0" role="button" aria-label="Phone line"><rect class="b" x="220" y="40" width="140" height="220" rx="16"/><text class="t1" x="290" y="140" text-anchor="middle">Phone line</text><text class="t2" x="290" y="160" text-anchor="middle">Telnyx or WebRTC</text><text class="t2" x="290" y="178" text-anchor="middle">+ turn detection</text></g>
+      <g class="node" id="n-stt" data-stage="stt" tabindex="0" role="button" aria-label="Speech-to-text"><rect class="b" x="420" y="52" width="140" height="80" rx="14"/><text class="t1" x="490" y="88" text-anchor="middle">Speech-to-text</text><text class="t2" x="490" y="108" text-anchor="middle">Arabic + English</text></g>
+      <g class="node" id="n-tts" data-stage="tts" tabindex="0" role="button" aria-label="Voice"><rect class="b" x="420" y="180" width="140" height="80" rx="14"/><text class="t1" x="490" y="216" text-anchor="middle">Voice</text><text class="t2" x="490" y="236" text-anchor="middle">Gulf Arabic or English</text></g>
+      <g class="node" id="n-llm" data-stage="llm" tabindex="0" role="button" aria-label="Claude"><rect class="b" x="620" y="40" width="140" height="220" rx="16"/><text class="t1" x="690" y="140" text-anchor="middle">Claude</text><text class="t2" x="690" y="160" text-anchor="middle">Sara's prompt</text><text class="t2" x="690" y="178" text-anchor="middle">decides each turn</text></g>
+      <g class="node" id="n-tools" data-stage="tools" tabindex="0" role="button" aria-label="Tools"><rect class="b" x="820" y="40" width="160" height="220" rx="16"/><text class="t1" x="900" y="68" text-anchor="middle">Tools</text>
+        <g class="tool" id="tl-find_listing"><rect x="834" y="82" width="132" height="28" rx="8"/><text class="t2" x="900" y="101" text-anchor="middle">find_listing</text></g>
+        <g class="tool" id="tl-check_availability"><rect x="834" y="116" width="132" height="28" rx="8"/><text class="t2" x="900" y="135" text-anchor="middle">check_availability</text></g>
+        <g class="tool" id="tl-book_viewing"><rect x="834" y="150" width="132" height="28" rx="8"/><text class="t2" x="900" y="169" text-anchor="middle">book_viewing</text></g>
+        <g class="tool" id="tl-save_lead"><rect x="834" y="184" width="132" height="28" rx="8"/><text class="t2" x="900" y="203" text-anchor="middle">save_lead</text></g>
+        <g class="tool" id="tl-end_call"><rect x="834" y="218" width="132" height="28" rx="8"/><text class="t2" x="900" y="237" text-anchor="middle">end_call</text></g>
+      </g>
+    </svg>
+    <figcaption>Top row: what the caller says reaches Claude as text. Bottom row: Claude's reply goes back as speech. Claude only states listings, prices and free times that a tool returned.</figcaption>
+    <div class="controls">
+      <button class="primary" id="play" type="button">Play the call</button>
+      <button id="back" type="button">Previous</button>
+      <button id="next" type="button">Next</button>
+      <button id="restart" type="button">Restart</button>
+      <span class="prog" id="prog" aria-live="polite"></span>
+    </div>
+  </figure>
+
+  <div class="cols">
+    <section class="card" aria-live="polite">
+      <h2>This turn, from a real rehearsal call</h2>
+      <div class="who" id="who"></div>
+      <p class="ar" id="ar"></p>
+      <p class="en" id="en"></p>
+      <ul class="calls" id="calls"></ul>
+      <p class="say" id="say"></p>
+    </section>
+    <section class="card stage" id="stage"></section>
+  </div>
+  <p class="note">The call is scenario ar01 from the Phase 0 text rehearsal (7 December 2026, Claude Opus 5.5): Claude played the caller, the agent used its real prompt and tools. English lines are Claude's translations, as shown on the live call page. Source: <a href="https://github.com/Kuraibali/English-Arabic-ai-receptionist">github.com/Kuraibali/English-Arabic-ai-receptionist</a></p>
+</main>
+<script>
+{
+const TURNS = [{"role": "assistant", "text": "مرحبا، معك سارة من بالم كي للعقارات، المساعدة الذكية للمكتب. المكالمة ممكن تتسجل للجودة. كيف أقدر أساعدك؟", "en": "Hello, this is Sarah from Palm Key Real Estate, the office's AI assistant. This call may be recorded for quality purposes. How can I help you?"}, {"role": "user", "text": "السلام عليكم، شفت عندكم شقة في دبي مارينا، الرقم بي كي ألف واثنين وأربعين", "en": "Hello, I saw you have an apartment listed in Dubai Marina, reference number PK1042."}, {"role": "assistant", "text": "وعليكم السلام، حياك الله! هذي apartment غرفة وحدة في Marina Gate 2 بدبي مارينا، مساحتها ثمنمية وعشرين قدم مربع، والإيجار مية وخمسطعش ألف درهم في السنة. تحب تحجز viewing لها؟", "en": "Wa alaikum assalam, welcome! This is a one-bedroom apartment in Marina Gate 2 in Dubai Marina. It's 820 square feet, and the rent is 115,000 dirhams a year. Would you like to book a viewing?", "tools": [{"tool": "find_listing", "args": {"ref": "PK-1042"}}]}, {"role": "user", "text": "إيه، أبغي أشوفها باكر العصر", "en": "Yeah, I want to see her tomorrow afternoon."}, {"role": "assistant", "text": "باكر الاثنين العصر عندنا الساعة أربع، أو أربع ونص، أو خمس. أي وقت يناسبك؟", "en": "Tomorrow, Monday afternoon, we have openings at 4:00, 4:30, or 5:00. Which time works best for you?", "tools": [{"tool": "check_availability", "args": {"day": "tomorrow"}}]}, {"role": "user", "text": "الساعة أربع زين", "en": "Four o'clock is good."}, {"role": "assistant", "text": "تمام، ممكن اسمك الكريم؟", "en": "Okay, may I have your name, please?"}, {"role": "user", "text": "اسمي محمد الهاشمي", "en": "My name is Mohammed Al-Hashimi."}, {"role": "assistant", "text": "تشرفنا أخوي محمد. يعني viewing لشقة P K ten forty-two في Marina Gate 2، باكر الاثنين الساعة أربع العصر، صح؟", "en": "Nice to meet you, brother Mohammed. So the viewing for apartment PK 1042 in Marina Gate 2 is tomorrow, Monday, at 4 in the afternoon, right?"}, {"role": "user", "text": "إيه أكيد", "en": "Yeah, of course."}, {"role": "assistant", "text": "محمد، حجزت لك الـviewing باكر الاثنين الساعة أربع العصر، والوكيل عمر بيرسل لك الـlocation على WhatsApp. في شي ثاني أقدر أساعدك فيه؟", "en": "Mohammed, I've booked your viewing for tomorrow, Monday, at 4 in the afternoon, and the agent, Omar, will send you the location on WhatsApp. Is there anything else I can help you with?", "tools": [{"tool": "book_viewing", "args": {"name": "Mohammed Al Hashimi", "service": "Property viewing", "day": "2026-12-07", "time": "16:00", "listing_ref": "PK-1042"}}, {"tool": "save_lead", "args": {"name": "Mohammed Al Hashimi", "purpose": "rent", "area": "Dubai Marina", "beds": 1, "notes": "Interested in PK-1042 (Marina Gate 2, AED 115,000/yr). Viewing booked Mon 07 Dec 2026 at 16:00 with agent Omar."}}]}, {"role": "user", "text": "لا مشكورة، يعطيج العافية", "en": "No, thank you. I really appreciate it."}, {"role": "assistant", "text": "الله يعافيك أخوي محمد، نشوفك باكر إن شاء الله، في أمان الله!", "en": "Thank you, brother Mohammed. See you tomorrow, God willing. Take care, goodbye!", "tools": [{"tool": "end_call", "args": {}}]}];
+const STAGES = {
+  caller:{t:"Caller",p:"Someone rings the office. In the UAE the business usually forwards its existing number to the agent's Telnyx line, since new UAE numbers need a trade licence and Emirates ID. On the demo page, the caller presses Call in the browser instead.",f:"server.py, local.py, web/"},
+  line:{t:"Phone line and turn detection",p:"Telnyx streams the call as 8 kHz audio over a WebSocket (/texml, then /ws); the browser demo uses WebRTC. Silero voice activity detection hears when the caller stops talking, so Sara knows when to answer, and lets callers interrupt her mid-sentence.",f:"server.py, agent/bot.py"},
+  stt:{t:"Speech-to-text",p:"Turns Gulf Arabic, other Arabic dialects and English into text, primed with the office's own words: areas, buildings, listing references.",facts:["Soniox (Arabic and English hints), Azure ar-AE in the UAE North region, or ElevenLabs Scribe: set STT_PROVIDER","Accuracy on real Gulf Arabic calls is not measured yet: Phase 0 test 2 runs it on recorded lines"],f:"agent/providers.py, phase0/stt_bench.py"},
+  llm:{t:"Claude",p:"Runs the conversation as Sara: Gulf Arabic by default, English when the caller switches, one or two short sentences a turn. It decides which tool to call and never invents a listing, price or free slot.",facts:["claude-opus-5-5 at low effort with prompt caching: 27 of 30 rehearsal calls right, median 2.3 s per reply (text only)","claude-haiku-5-5: 25 of 30, median 1.2 s. Set ANTHROPIC_MODEL"],f:"agent/prompt.py, agent/providers.py"},
+  tts:{t:"Voice",p:"Claude writes Arabic in Arabic script, with prices and times the way people say them (\"الساعة أربع العصر\"), and the voice provider speaks it.",facts:["Azure ar-AE-FatimaNeural or HamdanNeural, an ElevenLabs Arabic voice, or Soniox: set TTS_PROVIDER","Not yet rated by native speakers: Phase 0 test 3"],f:"agent/providers.py"},
+  tools:{t:"Tools",p:"Five functions Claude can call. They hold the facts, so Claude does not have to.",facts:["find_listing: by reference, or by area, bedrooms and budget; understands \"JVC\", \"Marina\", \"Downtown\"","check_availability: free 30-minute slots, Monday to Saturday","book_viewing: books only a free slot for a real listing","save_lead: name, need, budget and the caller's number for an agent","end_call: hangs up after the goodbye, with no further reply"],f:"agent/tools.py, agent/listings.py, agent/booking.py"}
+};
+// Steps: each caller turn travels the top row; each Sara turn may call tools, then travels the bottom row.
+const STEPS = [];
+for (const t of TURNS) {
+  if (t.role === "user") STEPS.push({turn:t, nodes:["caller","line","stt","llm"], arrows:["a-in1","a-in2","a-in3"], say:"The caller speaks. Turn detection hears them stop; speech-to-text hands Claude the words."});
+  else {
+    if (t.tools && t.tools.length) STEPS.push({turn:t, nodes:["llm","tools"], arrows:["a-call","a-res"], tools:t.tools, say:"Before answering, Claude calls a tool and reads the result."});
+    STEPS.push({turn:t, nodes:["llm","tts","line","caller"], arrows:["a-out1","a-out2","a-out3"], tools:t.tools && t.tools.length ? t.tools : null, say:"Claude's reply is spoken by the voice and played down the line."});
+  }
+}
+const $ = (id) => document.getElementById(id);
+let i = 0, timer = null, sel = "llm";
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function showStage(key) {
+  sel = key; const s = STAGES[key];
+  document.querySelectorAll(".node").forEach((n) => n.classList.toggle("sel", n.dataset.stage === key));
+  $("stage").innerHTML = `<h2>Stage</h2><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p>` +
+    (s.facts ? `<ul class="facts">${s.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : "") +
+    `<p class="files">In the repo: ${esc(s.f)}</p>`;
+}
+
+function render() {
+  const s = STEPS[i];
+  document.querySelectorAll(".node").forEach((n) => n.classList.toggle("on", s.nodes.includes(n.dataset.stage)));
+  document.querySelectorAll(".arr").forEach((a) => a.classList.toggle("on", s.arrows.includes(a.id)));
+  const active = new Set((s.arrows.includes("a-call") && s.tools ? s.tools : []).map((c) => c.tool));
+  document.querySelectorAll(".tool").forEach((g) => g.classList.toggle("on", active.has(g.id.slice(3))));
+  $("who").textContent = s.turn.role === "user" ? "Caller" : "Sara";
+  $("ar").textContent = s.turn.text;
+  $("en").textContent = s.turn.en && s.turn.en.trim() !== s.turn.text.trim() ? s.turn.en : "";
+  const calls = s.arrows.includes("a-call") && s.tools ? s.tools : [];
+  $("calls").innerHTML = calls.map((c) => `<li><code>${esc(c.tool)}(${esc(Object.entries(c.args).map(([k, v]) => `${k}=${JSON.stringify(v)}`).join(", "))})</code></li>`).join("");
+  $("say").textContent = s.say;
+  $("prog").textContent = `Step ${i + 1} of ${STEPS.length}`;
+  $("back").disabled = i === 0; $("next").disabled = i === STEPS.length - 1;
+}
+
+function go(n) { i = Math.max(0, Math.min(STEPS.length - 1, n)); render(); }
+function stop() { clearInterval(timer); timer = null; $("play").textContent = "Play the call"; }
+function play() {
+  if (timer) return stop();
+  if (i === STEPS.length - 1) go(0);
+  $("play").textContent = "Pause";
+  timer = setInterval(() => { if (i >= STEPS.length - 1) stop(); else go(i + 1); }, 2600);
+}
+
+$("play").addEventListener("click", play);
+$("next").addEventListener("click", () => { stop(); go(i + 1); });
+$("back").addEventListener("click", () => { stop(); go(i - 1); });
+$("restart").addEventListener("click", () => { stop(); go(0); });
+document.querySelectorAll(".node").forEach((n) => {
+  n.addEventListener("click", () => showStage(n.dataset.stage));
+  n.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showStage(n.dataset.stage); } });
+});
+document.addEventListener("keydown", (e) => { if (e.target.closest("button,.node")) return; if (e.key === "ArrowRight") { stop(); go(i + 1); } if (e.key === "ArrowLeft") { stop(); go(i - 1); } });
+showStage(sel); render();
+}
+</script>
+</body>
+</html>
